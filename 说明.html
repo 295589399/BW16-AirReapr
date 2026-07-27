@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>狼魂 · BW16-AirReapr</title>
+<style>
+:root {
+  --bg:#0d1117;
+  --surface:#161b22;
+  --border:#30363d;
+  --text:#c9d1d9;
+  --muted:#8b949e;
+  --accent:#ff6a00;
+  --accent2:#ff8533;
+  --danger:#ff4444;
+  --green:#3fb950;
+  --blue:#58a6ff;
+  --radius:10px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  line-height:1.6;
+}
+
+/* ── Header ── */
+.header{
+  background:linear-gradient(135deg,#1a0f00 0%,#1a1208 40%,var(--surface) 100%);
+  border-bottom:2px solid var(--accent);
+  padding:16px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header::after{
+  content:'';
+  position:absolute;
+  top:-60px;left:-60px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
+  opacity:.15;
+  border-radius:50%;
+}
+.logo-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  position:relative;
+  z-index:1;
+}
+/* ── 狼魂 SVG Logo ── */
+.wolf-icon{
+  width:44px;height:44px;
+  filter:drop-shadow(0 0 12px rgba(255,106,0,.5));
+}
+.wolf-icon .ear{fill:#1a1a2e;}
+.wolf-icon .face{fill:#2d2d44;}
+.wolf-icon .eye{fill:var(--accent);}
+.wolf-icon .snout{fill:#3d3d5c;}
+.wolf-icon .nose{fill:#111;}
+.wolf-icon .mouth{fill:none;stroke:#1a1a2e;stroke-width:1.5;}
+.wolf-icon .fur{fill:#2a2a40;}
+.wolf-icon .inner-ear{fill:#3a2040;}
+.wolf-icon .eye-glow{fill:#ffaa00;}
+
+.title-group h1{
+  font-size:1.6em;
+  font-weight:800;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,var(--accent),#ffb347);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.title-group span{
+  font-size:.78em;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+/* ── Tabs ── */
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px;
+  padding:8px 12px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.tab{
+  padding:8px 16px;
+  border:none;
+  background:none;
+  color:var(--muted);
+  cursor:pointer;
+  border-radius:6px;
+  font-size:.85em;
+  transition:.2s;
+  white-space:nowrap;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.04);}
+.tab.active{
+  color:var(--accent);
+  background:rgba(255,106,0,.1);
+  font-weight:600;
+}
+
+/* ── Content ── */
+.content{padding:16px;max-width:900px;margin:0 auto;}
+.tab-panel{display:none;animation:fadeIn .3s;}
+.tab-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── Warning Banner ── */
+.warning-banner{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  background:rgba(255,68,68,.08);
+  border:1px solid rgba(255,68,68,.25);
+  border-left:4px solid var(--danger);
+  border-radius:var(--radius);
+  padding:12px 14px;
+  margin-bottom:16px;
+  font-size:.82em;
+  color:#ffb3b3;
+  line-height:1.5;
+}
+.warning-banner .warn-icon{font-size:1.4em;flex-shrink:0;margin-top:2px;}
+
+/* ── Cards ── */
+.section-title{
+  font-size:1.1em;
+  font-weight:700;
+  color:var(--accent2);
+  margin:20px 0 12px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.section-title .ico{font-size:1.3em;}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:12px;
+  transition:.2s;
+}
+.card:hover{border-color:var(--accent);box-shadow:var(--shadow);}
+.card h3{
+  font-size:.95em;
+  color:var(--accent2);
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.card h3 .emoji{font-size:1.2em;}
+.card p{
+  font-size:.82em;
+  color:var(--muted);
+  margin:0;
+}
+
+/* ── Feature Grid ── */
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:10px;
+}
+.feature-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px;
+  transition:.2s;
+}
+.feature-card:hover{border-color:var(--accent);}
+.feature-card .f-num{
+  font-size:.7em;
+  color:var(--accent);
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+.feature-card h4{
+  font-size:.88em;
+  color:var(--text);
+  margin-bottom:4px;
+}
+.feature-card p{
+  font-size:.78em;
+  color:var(--muted);
+  margin:0;
+}
+
+/* ── Attack Table ── */
+.attack-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.82em;
+}
+.attack-table th{
+  text-align:left;
+  padding:8px 10px;
+  background:rgba(255,106,0,.08);
+  color:var(--accent2);
+  font-weight:600;
+  border-bottom:2px solid var(--accent);
+}
+.attack-table td{
+  padding:8px 10px;
+  border-bottom:1px solid var(--border);
+  color:var(--muted);
+}
+.attack-table td:first-child{color:var(--text);font-weight:500;white-space:nowrap;}
+.attack-table tr:hover td{background:rgba(255,255,255,.02);}
+
+/* ── Legal ── */
+.legal-block{
+  background:var(--surface);
+  border:1px solid var(--danger);
+  border-left:5px solid var(--danger);
+  border-radius:var(--radius);
+  padding:20px;
+  margin:16px 0;
+}
+.legal-block h3{
+  color:var(--danger);
+  font-size:1.05em;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.legal-block ol{
+  margin:0 0 0 20px;
+  color:#ffb3b3;
+  font-size:.84em;
+  line-height:1.9;
+}
+.legal-block ol li::marker{color:var(--danger);font-weight:700;}
+
+/* ── Author Card ── */
+.author-card{
+  background:linear-gradient(135deg,var(--surface),#1a0f00);
+  border:2px solid var(--accent);
+  border-radius:var(--radius);
+  padding:24px;
+  text-align:center;
+  margin-top:16px;
+}
+.author-card .big-wolf{
+  font-size:3em;
+  filter:drop-shadow(0 0 20px rgba(255,106,0,.4));
+  margin-bottom:8px;
+}
+.author-card h2{
+  font-size:1.4em;
+  color:var(--accent2);
+  letter-spacing:3px;
+  margin-bottom:4px;
+}
+.author-card .qq{
+  font-size:1em;
+  color:var(--muted);
+  letter-spacing:1px;
+  margin-top:6px;
+}
+.author-card .qq span{
+  color:var(--accent);
+  font-weight:700;
+  font-size:1.15em;
+}
+.author-card .copyright{
+  font-size:.75em;
+  color:var(--muted);
+  margin-top:12px;
+  opacity:.7;
+}
+
+/* ── Status Bar ── */
+.status-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:10px 14px;
+  margin-bottom:16px;
+  font-size:.78em;
+  color:var(--muted);
+}
+.status-dot{
+  display:inline-block;
+  width:8px;height:8px;
+  border-radius:50%;
+  margin-right:4px;
+}
+.status-dot.online{background:var(--green);box-shadow:0 0 6px var(--green);}
+.status-dot.warn{background:var(--accent);box-shadow:0 0 6px var(--accent);}
+
+/* ── Toast ── */
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--surface);
+  border:1px solid var(--accent);
+  color:var(--text);
+  padding:10px 24px;
+  border-radius:24px;
+  font-size:.82em;
+  z-index:99;
+  animation:toastIn .3s,toastOut .3s 1.9s forwards;
+  pointer-events:none;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(20px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+@keyframes toastOut{from{opacity:1}to{opacity:0}}
+
+/* ── Responsive ── */
+@media(max-width:600px){
+  .feature-grid{grid-template-columns:1fr;}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;}
+  .tab{padding:6px 10px;font-size:.78em;}
+  .header{padding:12px;}
+  .title-group h1{font-size:1.3em;}
+  .attack-table{font-size:.72em;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<div class="header">
+  <div class="logo-row">
+    <!-- 狼魂 SVG 图标 -->
+    <svg class="wolf-icon" viewBox="0 0 64 64">
+      <path class="ear" d="M8 22 L4 6 L18 16 Z"/>
+      <path class="inner-ear" d="M9 20 L7 10 L16 16 Z"/>
+      <path class="ear" d="M56 22 L60 6 L46 16 Z"/>
+      <path class="inner-ear" d="M55 20 L57 10 L48 16 Z"/>
+      <ellipse class="face" cx="32" cy="34" rx="20" ry="18"/>
+      <ellipse class="snout" cx="32" cy="42" rx="12" ry="9"/>
+      <ellipse class="nose" cx="32" cy="39" rx="4" ry="2.5"/>
+      <line class="mouth" x1="32" y1="41.5" x2="32" y2="46"/>
+      <path class="mouth" d="M28 46 Q32 50 36 46" stroke-linecap="round"/>
+      <ellipse class="eye" cx="22" cy="30" rx="4.5" ry="5"/>
+      <ellipse class="eye" cx="42" cy="30" rx="4.5" ry="5"/>
+      <ellipse class="eye-glow" cx="22" cy="30" rx="2.5" ry="3"/>
+      <ellipse class="eye-glow" cx="42" cy="30" rx="2.5" ry="3"/>
+      <ellipse class="eye" cx="22" cy="30" rx="1.2" ry="1.5" fill="#fff" opacity=".8"/>
+      <ellipse class="eye" cx="42" cy="30" rx="1.2" ry="1.5" fill="#fff" opacity=".8"/>
+    </svg>
+    <div class="title-group">
+      <h1>狼 魂</h1>
+      <span>BW16-AirReapr · WiFi Pentest Suite v2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TABS ════════════ -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('dashboard')">&#x1F3E0; 首页</button>
+  <button class="tab" onclick="showTab('features')">&#x2699; 功能介绍</button>
+  <button class="tab" onclick="showTab('attacks')">&#x1F5E1; 攻击子菜单</button>
+  <button class="tab" onclick="showTab('legal')">&#x26A0; 法律条款</button>
+  <button class="tab" onclick="showTab('about')">&#x1F43A; 关于</button>
+</div>
+
+<!-- ════════════ CONTENT ════════════ -->
+<div class="content">
+
+<!-- ── 法律警告横幅（全局） ── -->
+<div class="warning-banner">
+  <span class="warn-icon">&#x26A0;&#xFE0F;</span>
+  <span><strong>法律声明：</strong>本工具仅供安全研究、教育学习及授权测试使用。严禁用于非法入侵、干扰他人网络、窃取数据等违法行为。使用者须遵守所在国家/地区法律法规，一切后果由使用者自行承担。作者不承担任何因滥用本工具而产生的法律责任。</span>
+</div>
+
+<!-- ── TAB: 首页 Dashboard ── -->
+<div class="tab-panel active" id="tab-dashboard">
+  <div class="status-bar">
+    <span><span class="status-dot online"></span> 设备在线</span>
+    <span>&#x1F4E1; 后台配置模式</span>
+    <span>&#x1F4BB; 后台管理面板</span>
+  </div>
+
+  <div class="section-title"><span class="ico">&#x1F4CB;</span> 设备信息</div>
+  <div class="card">
+    <table style="width:100%;font-size:.84em;color:var(--muted);">
+      <tr><td style="padding:4px 8px;color:var(--text);font-weight:500;">固件名称</td><td style="padding:4px 8px;">狼魂 BW16-AirReapr v2</td></tr>
+      <tr><td style="padding:4px 8px;color:var(--text);font-weight:500;">平台</td><td style="padding:4px 8px;">BW16 (RTL8720DN)</td></tr>
+      <tr><td style="padding:4px 8px;color:var(--text);font-weight:500;">功能总数</td><td style="padding:4px 8px;">14 项功能模块 + 10 项攻击子菜单</td></tr>
+      <tr><td style="padding:4px 8px;color:var(--text);font-weight:500;">管理界面</td><td style="padding:4px 8px;">Web 后台 · 手机/PC 均可访问</td></tr>
+    </table>
+  </div>
+
+  <div class="section-title"><span class="ico">&#x26A1;</span> 快捷入口</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;">
+    <div class="card" style="text-align:center;cursor:pointer;" onclick="showTab('features')">
+      <div style="font-size:2em;">&#x1F50D;</div>
+      <div style="font-weight:600;color:var(--accent2);">查看全部功能</div>
+      <div style="font-size:.75em;color:var(--muted);">14 项功能模块详解</div>
+    </div>
+    <div class="card" style="text-align:center;cursor:pointer;" onclick="showTab('attacks')">
+      <div style="font-size:2em;">&#x1F5E1;</div>
+      <div style="font-weight:600;color:var(--accent2);">攻击子菜单</div>
+      <div style="font-size:.75em;color:var(--muted);">10 项攻击操作说明</div>
+    </div>
+    <div class="card" style="text-align:center;cursor:pointer;" onclick="showTab('legal')">
+      <div style="font-size:2em;">&#x26A0;</div>
+      <div style="font-weight:600;color:var(--danger);">法律条款</div>
+      <div style="font-size:.75em;color:var(--muted);">使用前必读</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TAB: 功能介绍 ── -->
+<div class="tab-panel" id="tab-features">
+
+  <div class="section-title"><span class="ico">&#x1F4CB;</span> 主菜单功能列表</div>
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <div class="f-num">01</div>
+      <h4>&#x1F4E1; 快速扫描</h4>
+      <p>快速扫描 2.4GHz 频段，列出所有可见 AP 及其基本信息（SSID、RSSI、信道、加密方式）。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">02</div>
+      <h4>&#x1F50D; 深度扫描</h4>
+      <p>深度扫描全信道（2.4G + 5G），探测隐藏 SSID 及低信号设备，扫描时间较长但覆盖全面。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">03</div>
+      <h4>&#x1F3AF; 选择目标</h4>
+      <p>浏览已扫描的 WiFi 列表，支持多选目标设备，为后续攻击操作锁定目标。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">04</div>
+      <h4>&#x1F5E1; 攻击菜单</h4>
+      <p>打开攻击子菜单，包含解除认证、Beacon 信标帧、组合攻击、认证关联洪水等 10 种攻击模式。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">05</div>
+      <h4>&#x1F4E1; 信道干扰</h4>
+      <p>针对指定信道发送 Beacon 信标帧泛洪，拥塞干扰该信道上的所有 WiFi 通信。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">06</div>
+      <h4>&#x1F3A3; 钓鱼攻击</h4>
+      <p>创建与目标同名的伪造热点（Evil Twin），诱骗目标客户端连接以获取密码等敏感信息。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">07</div>
+      <h4>&#x1F4E6; 抓包攻击</h4>
+      <p>被动/主动抓取 WPA/WPA2 四步握手包（EAPOL），支持主动、被动、高效三种抓包模式。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">08</div>
+      <h4>&#x1F4F6; 蓝牙弹窗</h4>
+      <p>模拟蓝牙设备配对弹窗，支持 iOS、Windows、三星、Google、小米等多种品牌设备弹窗攻击。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">09</div>
+      <h4>&#x1F4E1; 信号监测</h4>
+      <p>雷达图可视化展示周边 WiFi 热点的 RSSI 信号强度、信道分布，直观判断附近 WiFi 环境。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">10</div>
+      <h4>&#x1F4CA; 帧监视器</h4>
+      <p>实时捕获并显示空中无线帧（管理帧/控制帧/数据帧），用于网络流量分析和故障排查。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">11</div>
+      <h4>&#x1F6E1; 攻击检测</h4>
+      <p>检测周边环境中存在的攻击行为（Deauth 洪水、Beacon 洪水等），识别恶意设备和异常流量。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">12</div>
+      <h4>&#x1F4D0; 触摸校准</h4>
+      <p>校准屏幕触摸偏移量，提升触控精度和操作体验，适用于更换屏幕或触控不准的情况。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">13</div>
+      <h4>&#x2699; 系统设置</h4>
+      <p>配置系统参数，包括熄屏时间、屏幕亮度、设备信息查看等系统级设置。</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="f-num">14</div>
+      <h4>&#x1F310; 后台配置</h4>
+      <p>启动后台管理热点，通过手机或 PC 浏览器远程查看状态和配置设备参数。</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── TAB: 攻击子菜单 ── -->
+<div class="tab-panel" id="tab-attacks">
+
+  <div class="section-title"><span class="ico">&#x1F5E1;</span> 攻击子菜单（需先选择目标）</div>
+
+  <table class="attack-table">
+    <thead>
+      <tr><th>#</th><th>攻击名称</th><th>功能说明</th><th>技术原理</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td>解除身份认证攻击</td>
+        <td>强制目标客户端断开 WiFi 连接</td>
+        <td>发送伪造的 Deauthentication 帧，冒充 AP 通知客户端断连</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td>发送信标帧攻击</td>
+        <td>制造大量虚假 WiFi 热点列表</td>
+        <td>广播伪造的 Beacon 帧，在周边设备 WiFi 列表中注入虚假 SSID</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td>信标帧+解除认证</td>
+        <td>双重组合干扰目标网络</td>
+        <td>同时执行 Beacon 泛洪和 Deauth 攻击，对目标实施复合打击</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td>认证关联洪水</td>
+        <td>耗尽目标 AP 连接资源表</td>
+        <td>伪造大量 Authentication/Association 请求，填满 AP 连接表使其拒绝服务</td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td>CSA 信道劫持</td>
+        <td>诱骗客户端跳转到死信道</td>
+        <td>发送伪造 Channel Switch Announcement，诱导客户端切换到无信号的频道</td>
+      </tr>
+      <tr>
+        <td>06</td>
+        <td>全广播解除认证</td>
+        <td>一键断开 AP 所有客户端</td>
+        <td>广播目标为 FF:FF:FF:FF:FF:FF 的 Deauth 帧，一帧踢掉所有连接设备</td>
+      </tr>
+      <tr>
+        <td>07</td>
+        <td>PMF 保护帧攻击</td>
+        <td>绕过 802.11w 保护的 Deauth 攻击</td>
+        <td>对启用 PMF 保护的网络发送受保护 Deauth 帧，绕过管理帧防护</td>
+      </tr>
+      <tr>
+        <td>08</td>
+        <td>Probe 请求泛洪</td>
+        <td>海量探测请求拥塞目标网络</td>
+        <td>向目标网络发送大量 Probe Request 探测请求，消耗 AP 处理资源</td>
+      </tr>
+      <tr>
+        <td>09</td>
+        <td>四连组合攻击</td>
+        <td>四重攻击同时发动毁瘫网络</td>
+        <td>Deauth + Disassoc + CSA + Beacon 四种攻击同时发动，全面瘫痪目标网络</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>卡网攻击</td>
+        <td>卡网但不断网的慢速干扰</td>
+        <td>慢速 Deauth / Probe 响应 / 解除关联 / EAPOL-Logoff 等多种弱干扰模式</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>《 返回 》</td>
+        <td>返回主菜单界面</td>
+        <td>退出攻击子菜单，回到功能选择主页</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card" style="margin-top:16px;">
+    <h3>&#x1F4A1; 使用提示</h3>
+    <p>
+      所有攻击操作需先在"选择目标"中至少勾选一个 AP 设备。<br>
+      部分攻击（PMKID 捕获、CSA 信道劫持）需目标 AP 支持相应协议特性。<br>
+      攻击操作可能触发目标设备的入侵检测系统（IDS），请仅在合法授权范围内使用。
+    </p>
+  </div>
+</div>
+
+<!-- ── TAB: 法律条款 ── -->
+<div class="tab-panel" id="tab-legal">
+
+  <div class="legal-block">
+    <h3>&#x26A0;&#xFE0F; 法律免责声明</h3>
+    <ol>
+      <li><strong>授权使用：</strong>本工具仅限在您拥有合法授权的网络环境中使用，包括但不限于您自有的设备、已获得书面授权的渗透测试环境。</li>
+      <li><strong>禁止非法用途：</strong>严禁将本工具用于任何非法入侵、干扰他人网络通信、窃取数据、破坏计算机信息系统等违法犯罪活动。</li>
+      <li><strong>遵守法律：</strong>使用者须严格遵守所在国家/地区的法律法规，包括但不限于《中华人民共和国网络安全法》《中华人民共和国刑法》等相关法律。</li>
+      <li><strong>自行承担责任：</strong>使用者对本工具的一切使用行为自行承担全部法律责任。如因滥用本工具导致任何法律纠纷或损失，作者不承担任何责任。</li>
+      <li><strong>教育目的：</strong>本工具的核心目的是网络安全教育和授权安全测试，旨在帮助安全研究人员和学生理解无线网络协议的安全性。</li>
+      <li><strong>后果自负：</strong>任何因使用本工具造成的直接或间接损失（包括但不限于设备损坏、数据丢失、法律诉讼），作者概不负责。</li>
+    </ol>
+  </div>
+
+  <div class="legal-block" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent2);">&#x1F4DC; 授权使用场景</h3>
+    <ul style="color:var(--muted);font-size:.84em;line-height:1.9;margin-left:20px;">
+      <li>&#x2705; 对自己拥有的 WiFi 网络进行安全测试</li>
+      <li>&#x2705; 获得客户书面授权的渗透测试项目</li>
+      <li>&#x2705; 高校网络安全教学实验环境</li>
+      <li>&#x2705; CTF（Capture The Flag）安全竞赛</li>
+      <li>&#x2705; 无线网络安全研究</li>
+      <li>&#x274C; 未经授权入侵他人 WiFi 网络</li>
+      <li>&#x274C; 干扰公共场所无线网络服务</li>
+      <li>&#x274C; 窃取他人网络通信数据</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── TAB: 关于 ── -->
+<div class="tab-panel" id="tab-about">
+
+  <div class="author-card">
+    <div class="big-wolf">&#x1F43A;</div>
+    <h2>狼 魂</h2>
+    <p style="color:var(--muted);margin-top:4px;">BW16-AirReapr 固件作者 &amp; 开发者</p>
+    <div class="qq">&#x1F4AC; QQ：<span>295589399</span></div>
+    <div class="copyright">&copy; 2026 狼魂 BW16-AirReapr | 保留所有权利</div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3>&#x1F4CB; 技术支持</h3>
+    <table style="width:100%;font-size:.84em;color:var(--muted);">
+      <tr>
+        <td style="padding:4px 8px;color:var(--text);font-weight:500;">固件版本</td>
+        <td style="padding:4px 8px;">狼魂 BW16-AirReapr v2</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 8px;color:var(--text);font-weight:500;">硬件平台</td>
+        <td style="padding:4px 8px;">BW16 (RTL8720DN) / TFT LCD</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 8px;color:var(--text);font-weight:500;">作者</td>
+        <td style="padding:4px 8px;">狼魂</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 8px;color:var(--text);font-weight:500;">联系方式</td>
+        <td style="padding:4px 8px;">QQ: 295589399</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 8px;color:var(--text);font-weight:500;">功能数量</td>
+        <td style="padding:4px 8px;">14 项主功能 + 10 项攻击子菜单</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 8px;color:var(--text);font-weight:500;">Web 管理</td>
+        <td style="padding:4px 8px;">手机/PC 浏览器均可访问</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- ════════════ TOAST ════════════ -->
+<div class="toast" id="toast" style="display:none;"></div>
+
+<script>
+// ── Tab 切换 ──
+function showTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── Toast 通知 ──
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  t.style.animation='none';
+  void t.offsetWidth;
+  t.style.animation='toastIn .3s,toastOut .3s 1.9s forwards';
+  setTimeout(function(){t.style.display='none';},2200);
+}
+
+// ── 页面就绪 ──
+document.addEventListener('DOMContentLoaded',function(){
+  console.log('狼魂 BW16-AirReapr Web 管理后台已就绪');
+});
+</script>
+
+</body>
+</html>
